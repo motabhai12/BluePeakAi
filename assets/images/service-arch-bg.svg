@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" fill="none" preserveAspectRatio="xMaxYMid slice">
+  <!-- Outer Teal Arch -->
+  <path d="M 430 -40 A 380 380 0 0 0 680 560" stroke="#0CA1A2" stroke-width="58" stroke-linecap="butt"/>
+  <!-- Middle Orange Arch -->
+  <path d="M 488 -40 A 322 322 0 0 0 680 502" stroke="#F86825" stroke-width="58" stroke-linecap="butt"/>
+  <!-- Inner Orchid Arch -->
+  <path d="M 546 -40 A 264 264 0 0 0 680 444" stroke="#B368A5" stroke-width="58" stroke-linecap="butt"/>
+</svg>

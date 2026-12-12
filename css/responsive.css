@@ -1,0 +1,164 @@
+/* ==========================================================================
+   BluePeakAI Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .service-card-slot {
+    position: static;
+  }
+
+  .service-card-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .service-visual-wrap {
+    align-items: flex-start;
+  }
+
+  .service-visual-tile {
+    max-width: 100%;
+    min-height: 220px;
+  }
+
+  .why-split-grid,
+  .about-split,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-sticky-left {
+    position: static;
+  }
+
+  .chat-row {
+    max-width: 88%;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid,
+  .process-grid--five {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links,
+  .nav-actions .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .sticker-badge {
+    display: none;
+  }
+
+  .service-card,
+  .portfolio-grid,
+  .process-grid,
+  .process-grid--five,
+  .locations-strip,
+  .footer-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-tile {
+    min-height: 120px;
+  }
+
+  .chat-row {
+    max-width: 100%;
+  }
+
+  .chat-row.tilt-left,
+  .chat-row.tilt-right,
+  .principle-card.tilt-left,
+  .principle-card.tilt-right {
+    transform: translateY(20px) scale(0.95);
+  }
+
+  .portfolio-carousel .work-card {
+    flex: 0 0 85vw;
+  }
+
+  .cta-video-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-video-strip .cta-video-slot:not(:first-child) {
+    display: none;
+  }
+
+  .hero-stage {
+    padding: 126px 0 84px;
+    min-height: 82vh;
+  }
+
+  .hero-content {
+    padding: 0 20px;
+  }
+
+  .hero-sticker-block {
+    padding: 14px 18px 12px;
+    box-shadow:
+      4px 5px 0 #ffbe3b,
+      8px 10px 0 #f86825,
+      12px 15px 0 #b368a5;
+  }
+
+  .growth-stage,
+  .experience-banner {
+    padding: 24px;
+  }
+
+  .service-card {
+    padding: 24px;
+  }
+
+  .enquiry-panel {
+    padding: 24px;
+  }
+
+  .marker-pill {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
+  .whatsapp-float span:last-child {
+    display: none;
+  }
+
+  .whatsapp-float {
+    padding: 14px;
+    border-radius: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marker-star,
+  .marker-star::after,
+  .marker-dot::after {
+    animation: none;
+  }
+
+  .reveal,
+  .chat-row,
+  .principle-card,
+  .sticker-badge,
+  .inline-go-badge {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

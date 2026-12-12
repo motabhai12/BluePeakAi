@@ -1,0 +1,60 @@
+/* ==========================================================================
+   BluePeakAI Design Tokens & Variables (Supersweet-Inspired System)
+   ========================================================================== */
+
+:root {
+  /* Surface Palette */
+  --bg-cream: #f6ead2;
+  --bg-sand: #ecddbf;
+  --bg-sand-soft: #f2e4c7;
+  --bg-dark: #02091d;
+  --bg-navy: #030f2e;
+  --bg-plum-deep: #26132b;
+
+  /* Ink / Typography Palette */
+  --ink-plum: #47163e;
+  --ink-charcoal: #313131;
+  --ink-muted: #6d6964;
+  --ink-slate: #596078;
+  --ink-light: #ffffff;
+  --ink-cream: #f6ead2;
+
+  /* Brand Accents */
+  --accent-orange: #f86825;
+  --accent-orange-bright: #ff742e;
+  --accent-orange-soft: rgba(248, 120, 60, 0.15);
+  --accent-teal: #0ca1a2;
+  --accent-teal-deep: #042929;
+  --accent-orchid: #b368a5;
+  --accent-orchid-soft: rgba(179, 104, 165, 0.21);
+  --accent-mint: #53c690;
+
+  /* Borders */
+  --line-dark: rgba(71, 22, 62, 0.12);
+  --line-sand: rgba(49, 49, 49, 0.14);
+  --line-light: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-condensed: "Anton", Impact, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-arch: 50px;
+  --radius-pill: 999px;
+
+  /* Spring & Curve Easings (Matched to Framer Config) */
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Elevation & Layout */
+  --shadow-card: 0 20px 50px rgba(71, 22, 62, 0.08);
+  --shadow-float: 0 24px 60px rgba(2, 9, 29, 0.22);
+  --container: 1200px;
+  --container-wide: 1360px;
+}
