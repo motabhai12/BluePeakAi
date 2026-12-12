@@ -238,6 +238,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 11. Performance-Optimized Video Loader & Viewport Pause/Play
+  const markVideoReady = (vid) => {
+    if (vid.readyState >= 2) {
+      vid.classList.add("is-ready");
+    } else {
+      vid.addEventListener("loadeddata", () => vid.classList.add("is-ready"), { once: true });
+    }
+  };
+
+  const heroVid = document.querySelector(".hero-bg-video");
+  if (heroVid) {
+    markVideoReady(heroVid);
+  }
+
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const lazyVideos = document.querySelectorAll("video[data-src]");
+
+  if (lazyVideos.length && !saveData && "IntersectionObserver" in window) {
+    const isMobile = window.innerWidth <= 820;
+    const videoIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (isMobile && vid.dataset.desktopOnly === "true") return;
+
+          if (entry.isIntersecting) {
+            if (!vid.src && vid.dataset.src) {
+              vid.src = vid.dataset.src;
+              markVideoReady(vid);
+            }
+            vid.play().catch(() => {});
+          } else if (vid.src && !vid.paused) {
+            vid.pause();
+          }
+        });
+      },
+      { rootMargin: "320px 0px", threshold: 0.01 }
+    );
+
+    lazyVideos.forEach((vid) => videoIO.observe(vid));
+  }
+
   // 12. Background Video Audio Toggles (Growth OS & Experience Banner)
   const audioToggleBtns = document.querySelectorAll("[data-video-audio]");
   if (audioToggleBtns.length) {

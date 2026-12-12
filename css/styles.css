@@ -584,7 +584,15 @@ textarea {
   object-position: center 51%;
   transform: scale(1.18);
   transform-origin: center 51%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
   z-index: 0;
+}
+
+.hero-bg-video.is-ready,
+.stage-bg-video.is-ready,
+.cta-bg-video.is-ready {
+  opacity: 1;
 }
 
 .hero-content {
@@ -911,6 +919,8 @@ textarea {
   object-position: center 50%;
   transform: scale(1.18);
   transform-origin: center 50%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
   z-index: 0;
 }
 
@@ -2119,6 +2129,8 @@ textarea {
   object-position: center 50%;
   transform: scale(2.15);
   transform-origin: center 50%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
   display: block;
 }
 
