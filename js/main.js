@@ -321,7 +321,86 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 13. Dynamic Copyright Year
+  // 14. Mobile Swipeable Card Deck Animations & Pagination Dots
+  const initMobileSwipeDeck = (trackSelector, cardSelector, withDots) => {
+    const track = document.querySelector(trackSelector);
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll(cardSelector));
+    if (cards.length < 2) return;
+
+    let dotsWrap = null;
+    let dots = [];
+
+    if (withDots) {
+      dotsWrap = document.createElement("div");
+      dotsWrap.className = "mobile-deck-dots";
+      dotsWrap.setAttribute("aria-label", "Service card pagination");
+      cards.forEach((card, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = i === 0 ? "mobile-deck-dot active" : "mobile-deck-dot";
+        dot.setAttribute("aria-label", `Go to card ${i + 1}`);
+        dot.addEventListener("click", () => {
+          card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+      track.insertAdjacentElement("afterend", dotsWrap);
+    }
+
+    const updateActiveCard = () => {
+      if (window.innerWidth > 820) {
+        cards.forEach((c) => c.classList.remove("is-dimmed"));
+        if (dotsWrap) dotsWrap.style.display = "none";
+        return;
+      }
+      if (dotsWrap) dotsWrap.style.display = "flex";
+
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      cards.forEach((card, idx) => {
+        if (card.classList.contains("hidden-item")) return;
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(trackCenter - cardCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      cards.forEach((card, idx) => {
+        card.classList.toggle("is-dimmed", idx !== closestIdx);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === closestIdx);
+      });
+    };
+
+    let ticking = false;
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
+            updateActiveCard();
+          });
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateActiveCard);
+    updateActiveCard();
+  };
+
+  initMobileSwipeDeck(".services-stack", ".service-card-slot", true);
+  initMobileSwipeDeck(".portfolio-carousel", ".work-card", false);
+
+  // 15. Dynamic Copyright Year
   const year = new Date().getFullYear();
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(year);
